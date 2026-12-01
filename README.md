@@ -53,19 +53,32 @@ flowchart LR
 
 | Member | Main contributions |
 |---|---|
-| **Guillaume Grimaud** (me) | Weak-supervision model for Task 1 (see below). First version of the Debate Heat platform: architecture, scoring engine, in-browser transcription, Analyze / Demo / Method pages, reliability and duration rules. Comparison of the four parliaments. |
+| **Guillaume Grimaud** (me) | **Product idea and pitch**: Debate Heat as a tool for debate moderators, the pitch, and the filmed re-enactment of a debate for the video. Weak-supervision model for Task 1 (see below). First version of the Debate Heat platform: architecture, scoring engine, in-browser transcription, Analyze / Demo / Method pages, reliability and duration rules. Comparison of the four parliaments. |
 | Jérémy Doumeng | Team workflow and GPU cluster pipeline. Transformer encoder trained from scratch and final Task 1 blend ([parliament-va-encoder](https://github.com/jeremydoumeng/parliament-va-encoder)). LLM annotation experiments. |
 | Raphaël Craipeau | NRC × TF-IDF text model. Final version of Debate Heat: offline video pipeline (WhisperX, pyannote), voice and overlap signals, combined intensity index, hosting ([debate-heat](https://github.com/raphaelcraipeau/debate-heat)). |
 | Thomas Garabédian | "Affective intelligence" lexicons V1–V4. The V4 lexicon is the words signal of the first Debate Heat version. Valence experiments and audit of the rules. |
 | Máté Gábor Seidl | Scientific paper, white paper, project page, business proposal, CCC submission pipeline, exploratory data analysis. |
-| Alexandre Kok | _to complete_ |
+| Alexandre Kok | Task 1 model development and training. Contributed to the scientific paper. |
 
 Debate Heat was built in two stages. I wrote the first platform. Raphaël and I then iterated on it together
 from his computer, which is why the final commits are his.
 
 ## My work in detail
 
-### 1. Task 1: weak supervision without labels — [`task1-model/weak-supervision/`](task1-model/weak-supervision/)
+### 1. Product: from a score to a tool for moderators
+
+The Task 1 model gives a valence and an arousal score per speech. The idea I brought to the team was to turn it into a tool
+for the **moderator of a televised debate**: a live thermometer that shows when an exchange overheats, who drives it and with which words.
+Design principles I set:
+
+- **The tool suggests, the moderator decides.** No censorship, no rewording, no automatic cut-off.
+- **No alert without reliable data.** Short replies are too noisy, so nothing is flagged below a reliability threshold.
+- **A duration rule.** An exchange is flagged only if the heat lasts about 20 seconds, so a single sharp word does not trigger it.
+
+I also built the pitch around this use case, and wrote and filmed with the team a re-enacted debate
+(two candidates and a moderator) that Debate Heat analyses in the [pitch video](submission/pitch_video.mp4).
+
+### 2. Task 1: weak supervision without labels — [`task1-model/weak-supervision/`](task1-model/weak-supervision/)
 
 There is no `y_train`, so I built labels from the provided lexical measure and trained models that must recover them
 **without seeing the columns used to build them**.
@@ -83,7 +96,7 @@ There is no `y_train`, so I built labels from the provided lexical measure and t
 
 These scores measure agreement with our own weak labels, not with the hidden target. The leaderboard is the only true test.
 
-### 2. Task 2: the Debate Heat platform — [`debate-heat/`](debate-heat/)
+### 3. Task 2: the Debate Heat platform — [`debate-heat/`](debate-heat/)
 
 - `emotion_audit/`: Python engine and site generator. It scores text with any valence/arousal model, ranks every passage
   against 25,000 parliamentary speeches per source, and generates the static site.
@@ -93,7 +106,7 @@ These scores measure agreement with our own weak labels, not with the hidden tar
 - `experimental-voice-llm/`: my offline scoring of the showcase debates by voice emotion (wav2vec2) and a local 7B LLM rating each reply in context.
 - `video-pipeline/`: Raphaël's offline pipeline used in the final version (WhisperX, pyannote, prosody, combined index).
 
-### 3. Comparing parliaments — [`parliament-comparison/`](parliament-comparison/)
+### 4. Comparing parliaments — [`parliament-comparison/`](parliament-comparison/)
 
 A finding is kept only if **three independently built instruments agree on its sign**.
 
