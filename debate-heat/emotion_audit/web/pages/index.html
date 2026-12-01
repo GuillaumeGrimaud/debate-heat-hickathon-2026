@@ -1,0 +1,67 @@
+<!--title: Analyze a debate-->
+<section class="entry" id="entry">
+  <div class="en-head">
+    <h1>How heated is this debate?</h1>
+    <p class="lede">Pick a debate. It plays as if it were live: the temperature of the exchange, who drives it and which words, appear as the video goes, never ahead of it.</p>
+  </div>
+  <div class="en-sugg en-feat">
+    <h2>Three debates, already analyzed</h2>
+    <div class="en-cards" id="vcards"><p class="small">Loading…</p></div>
+    <p class="small">Each video was transcribed (WhisperX) and its speakers told apart (pyannote.audio) beforehand, on our computer. These two pre-trained models are allowed for this innovation task only, never for the contest leaderboard. The temperature combines words, voices and overlaps.</p>
+  </div>
+  <div class="en-own">
+    <h2>Or bring your own debate</h2>
+    <p class="small">Your video is transcribed in your browser (Whisper) and read from its words only, with the team's provisional lexicon: no voice or overlap signal, and speakers assigned by hand.</p>
+    <div class="en-box">
+      <label class="en-drop" id="drop" for="f-media">
+        <input type="file" id="f-media" accept="video/*,audio/*">
+        <span class="en-btn">Choose a video</span>
+        <span class="small">or drop a video or audio file here · it stays on your computer</span>
+      </label>
+      <div class="en-or"><span>or paste a link</span></div>
+      <form class="en-link" id="l-form">
+        <input type="url" id="l-url" placeholder="https://… link to a debate video" aria-label="Link to a debate video">
+        <button type="submit" class="copy">Analyze</button>
+      </form>
+      <div class="en-range small" id="l-range" hidden>
+        <label>Start at <input type="text" id="l-start" value="20:00" size="7" inputmode="numeric"></label>
+        <label>for <input type="number" id="l-dur" value="5" min="1" max="15" style="width:6ch"> min</label>
+        <span>Session videos usually open with 15 to 20 minutes of silent test card, and last hours: choose an excerpt of 15 minutes at most (about 11 MB a minute).</span>
+      </div>
+      <p class="small en-msg" id="l-msg" role="status"></p>
+      <div class="en-lang" role="radiogroup" aria-label="Language of the debate">
+        <span class="small">Language of the debate</span>
+        <label><input type="radio" name="lang" value="english" checked> English</label>
+        <label><input type="radio" name="lang" value="french"> French</label>
+      </div>
+    </div>
+    <p class="small">Assemblée nationale links are retrieved one excerpt at a time, on request, when the platform runs on your computer (organisers' exemption for this innovation task only).</p>
+  </div>
+</section>
+
+<section class="tb" id="tb" hidden aria-label="Video being analyzed">
+  <div class="tb-row">
+    <button type="button" class="chipbtn" id="tb-new">← Back</button>
+    <b class="tb-name" id="tbname"></b>
+    <div id="pprog" hidden><progress id="pbar" max="1"></progress> <span class="small" id="pprogt"></span> <button type="button" class="chipbtn" id="f-cancel" hidden>Stop</button></div>
+    <p class="small" id="psrc" role="status"></p>
+  </div>
+</section>
+
+<!--include: _stage.html-->
+
+<section class="block">
+  <h2>How to read it</h2>
+  <div class="steps">
+    <div class="step"><b>1. Who said what, when</b><p>WhisperX transcribes the debate word by word, with the time of each word; pyannote.audio tells the voices apart and finds when two people speak at once.</p></div>
+    <div class="step"><b>2. Three signals</b><p><b>Words</b>: the NRC lexicon weighted by TF-IDF, ranked among parliamentary speeches. <b>Voice</b>: loudness, pitch and pace, against the speaker's own usual level. <b>Overlap</b>: people talking over each other.</p></div>
+    <div class="step"><b>3. One intensity, with its reliability</b><p>The signals are averaged with fixed weights (words 40 %, voice 45 %, overlap 15 %). Words count fully only after about 60 known words: on a few words they are mostly noise.</p></div>
+    <div class="step"><b>4. A duration rule</b><p>One heated sentence is not enough: the temperature must stay above the threshold for 20 seconds, with a reliability of at least 60/100. The tool describes, it does not judge.</p></div>
+  </div>
+  <p class="small" style="max-width:80ch">Intensity measures how charged the words and the voices are, not violence, toxicity or truth. Weights and windows are chosen, not fitted on labelled debates. Details in <a href="method.html">Method and biases</a>.</p>
+</section>
+
+<script src="engine.js"></script>
+<script src="debate.js"></script>
+<script src="asr.js"></script>
+<script src="analysis.js"></script>

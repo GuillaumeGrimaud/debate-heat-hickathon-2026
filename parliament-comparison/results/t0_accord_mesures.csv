@@ -1,0 +1,9 @@
+source,axe,nrc~gg,nrc~tg,gg~tg,tg_couverture
+assemblee,V,0.644,0.242,0.267,0.992
+assemblee,A,0.601,0.146,0.173,0.992
+senat,V,0.661,0.069,0.149,0.993
+senat,A,0.577,0.18,0.248,0.993
+uk_commons,V,0.677,0.439,0.474,0.997
+uk_commons,A,0.526,0.264,0.255,0.997
+us_congress,V,0.687,0.558,0.5,1.0
+us_congress,A,0.421,0.244,0.52,1.0

@@ -1,0 +1,32 @@
+<!--title: Demo-->
+<section class="tb dm" aria-label="Demo">
+  <div class="tb-row">
+    <b class="tb-name">Demo · a scripted debate played by the team</b>
+    <p class="small" id="psrc" role="status"></p>
+  </div>
+</section>
+<div hidden><span id="pprogt"></span></div>
+
+<!--include: _stage.html-->
+
+<section class="block prose">
+  <h2>About this demo</h2>
+  <p>Two fictional candidates and a moderator debate the price of energy. The team wrote the script so that the exchange heats up and calms down: a long attack, a reply in the same tone, rapid interruptions, then the moderator takes the floor back. No real candidate, party or channel is represented.</p>
+  <p>The recording was transcribed and analyzed by the platform, exactly like a video brought on the Analyze page. In a live debate, the same readings would be shown to the moderator only, on a screen the audience does not see: the tool suggests, the moderator decides.</p>
+</section>
+
+<section class="block">
+  <h2>How to read it</h2>
+  <div class="steps">
+    <div class="step"><b>1. A transcript with times</b><p>The scripted lines are released at speaking pace, passage by passage, as in a live debate.</p></div>
+    <div class="step"><b>2. A reading placed in context</b><p>The team's lexicon scores the words, then each reading becomes a rank among parliamentary speeches of the same length: “more intense than 92 % of comparable speeches”.</p></div>
+    <div class="step"><b>3. A reliability threshold</b><p>Enough words, a vocabulary the model knows, a reading that holds when 20 % of the words are removed. Below 60/100, nothing is flagged.</p></div>
+    <div class="step"><b>4. A duration rule</b><p>One heated sentence is not enough: the temperature must stay high for 20 seconds. The tool describes words, never people, and decides nothing.</p></div>
+  </div>
+  <p class="small" style="max-width:80ch">Intensity measures the emotional register of the words, not violence, toxicity or truth. Details in <a href="method.html">Method and biases</a>.</p>
+</section>
+
+<script src="engine.js"></script>
+<script src="debate.js"></script>
+<script src="asr.js"></script>
+<script src="analysis.js"></script>

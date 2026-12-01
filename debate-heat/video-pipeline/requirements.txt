@@ -1,0 +1,9 @@
+# Offline processing of Debate Heat videos (Python 3.12). Pre-trained models: Task 2 only, never the leaderboard.
+whisperx==3.8.6
+pyannote.audio==4.1.1
+torch==2.8.0
+torchaudio==2.8.0
+scikit-learn==1.9.1   # must match the pickled NRC-TF-IDF model of the "attaque thermomètre" project
+pandas
+librosa==1.0.1
+soundfile

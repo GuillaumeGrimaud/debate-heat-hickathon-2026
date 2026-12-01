@@ -1,0 +1,11 @@
+# Optional: pre-trained text models run by tools/serve_local.py for the Debate Heat platform (innovation task
+# only, never the leaderboard). They score the tone and the emotion of the transcript; speech-to-text stays in
+# the browser. Install in a separate environment, the team's uv.lock is not touched:
+#   python3.11 -m venv .venv-models && . .venv-models/bin/activate && pip install -r tools/requirements-models.txt
+# The first start downloads about 2.5 GB of models into ~/.cache/huggingface.
+torch>=2.2
+transformers>=4.45
+sentencepiece>=0.2
+protobuf
+numpy>=1.26
+yt-dlp

@@ -1,0 +1,37 @@
+definition,sous_ensemble,mesure,n,part_proc_AN,part_proc_Senat,ecart_sd,ic_bas,ic_haut
+large (actuelle),tous,raw_A,437321,0.44,0.596,-0.119,-0.128,-0.11
+large (actuelle),tous,model_A_cal,437321,0.44,0.596,-0.148,-0.159,-0.138
+large (actuelle),tous,tg_A,434042,0.44,0.596,-0.193,-0.204,-0.181
+large (actuelle),non procéduraux,raw_A,213346,0.44,0.596,-0.043,-0.058,-0.028
+large (actuelle),non procéduraux,model_A_cal,213346,0.44,0.596,-0.016,-0.032,-0.0
+large (actuelle),non procéduraux,tg_A,210121,0.44,0.596,0.026,0.013,0.039
+large (actuelle),procéduraux,raw_A,223975,0.44,0.596,-0.15,-0.158,-0.142
+large (actuelle),procéduraux,model_A_cal,223975,0.44,0.596,-0.189,-0.198,-0.18
+large (actuelle),procéduraux,tg_A,223921,0.44,0.596,-0.272,-0.284,-0.26
+stricte ≥1,tous,raw_A,437321,0.196,0.342,-0.119,-0.128,-0.11
+stricte ≥1,tous,model_A_cal,437321,0.196,0.342,-0.148,-0.159,-0.138
+stricte ≥1,tous,tg_A,434042,0.196,0.342,-0.193,-0.204,-0.181
+stricte ≥1,non procéduraux,raw_A,321831,0.196,0.342,-0.044,-0.054,-0.034
+stricte ≥1,non procéduraux,model_A_cal,321831,0.196,0.342,-0.038,-0.049,-0.027
+stricte ≥1,non procéduraux,tg_A,318559,0.196,0.342,-0.034,-0.044,-0.024
+stricte ≥1,procéduraux,raw_A,115490,0.196,0.342,-0.209,-0.221,-0.198
+stricte ≥1,procéduraux,model_A_cal,115490,0.196,0.342,-0.287,-0.301,-0.273
+stricte ≥1,procéduraux,tg_A,115483,0.196,0.342,-0.38,-0.4,-0.361
+stricte ≥2 ou présidence,tous,raw_A,437321,0.061,0.228,-0.119,-0.128,-0.11
+stricte ≥2 ou présidence,tous,model_A_cal,437321,0.061,0.228,-0.148,-0.159,-0.138
+stricte ≥2 ou présidence,tous,tg_A,434042,0.061,0.228,-0.193,-0.204,-0.181
+stricte ≥2 ou présidence,non procéduraux,raw_A,376723,0.061,0.228,-0.044,-0.053,-0.035
+stricte ≥2 ou présidence,non procéduraux,model_A_cal,376723,0.061,0.228,-0.083,-0.094,-0.072
+stricte ≥2 ou présidence,non procéduraux,tg_A,373444,0.061,0.228,-0.059,-0.069,-0.049
+stricte ≥2 ou présidence,procéduraux,raw_A,60598,0.061,0.228,-0.284,-0.297,-0.27
+stricte ≥2 ou présidence,procéduraux,model_A_cal,60598,0.061,0.228,-0.205,-0.219,-0.191
+stricte ≥2 ou présidence,procéduraux,tg_A,60598,0.061,0.228,-0.349,-0.37,-0.328
+stricte ≥1 ou présidence,tous,raw_A,437321,0.203,0.359,-0.119,-0.128,-0.11
+stricte ≥1 ou présidence,tous,model_A_cal,437321,0.203,0.359,-0.148,-0.159,-0.138
+stricte ≥1 ou présidence,tous,tg_A,434042,0.203,0.359,-0.193,-0.204,-0.181
+stricte ≥1 ou présidence,non procéduraux,raw_A,316815,0.203,0.359,-0.046,-0.056,-0.035
+stricte ≥1 ou présidence,non procéduraux,model_A_cal,316815,0.203,0.359,-0.036,-0.047,-0.025
+stricte ≥1 ou présidence,non procéduraux,tg_A,313543,0.203,0.359,-0.003,-0.012,0.007
+stricte ≥1 ou présidence,procéduraux,raw_A,120506,0.203,0.359,-0.188,-0.199,-0.177
+stricte ≥1 ou présidence,procéduraux,model_A_cal,120506,0.203,0.359,-0.266,-0.279,-0.252
+stricte ≥1 ou présidence,procéduraux,tg_A,120499,0.203,0.359,-0.412,-0.431,-0.394

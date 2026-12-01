@@ -1,0 +1,13 @@
+sous_ensemble,mesure,ecart_sd,ic,n
+tous,raw_V,-0.297,[-0.310; -0.285],200754
+tous,model_V_cal,-0.157,[-0.170; -0.144],200754
+tous,tgm_V,-0.468,[-0.480; -0.456],200698
+tous,raw_A,-0.423,[-0.436; -0.410],200754
+tous,model_A_cal,0.283,[0.272; 0.294],200754
+tous,tgm_A,-0.149,[-0.159; -0.139],200698
+non procéduraux,raw_V,-0.24,[-0.259; -0.222],119328
+non procéduraux,model_V_cal,-0.07,[-0.089; -0.051],119328
+non procéduraux,tgm_V,-0.321,[-0.338; -0.303],119296
+non procéduraux,raw_A,-0.225,[-0.241; -0.209],119328
+non procéduraux,model_A_cal,0.165,[0.151; 0.179],119328
+non procéduraux,tgm_A,-0.139,[-0.152; -0.126],119296

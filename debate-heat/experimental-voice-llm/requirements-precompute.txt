@@ -1,0 +1,8 @@
+# Optional: analysing a debate video beforehand with tools/precompute_debate.py (innovation task only, never the
+# leaderboard). Same separate environment as tools/requirements-models.txt; the team's uv.lock is not touched:
+#   . .venv-models/bin/activate && pip install -r tools/requirements-precompute.txt
+-r requirements-models.txt
+faster-whisper>=1.1
+speechbrain>=1.0
+torchaudio
+scikit-learn>=1.4
