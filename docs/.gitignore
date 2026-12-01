@@ -8,7 +8,6 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 .env.*
-data/
 outputs/
 checkpoints/
 prototype/
