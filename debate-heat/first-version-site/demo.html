@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo · Debate Heat</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=136b2163">
+<script src="common.js?v=6722142a"></script>
+</head>
+<body>
+<header id="top"></header>
+<main class="wrap">
+<section class="tb dm" aria-label="Demo">
+  <div class="tb-row">
+    <b class="tb-name">Demo · a scripted debate between two fictional candidates</b>
+    <p class="small" id="psrc" role="status"></p>
+  </div>
+</section>
+<div hidden><span id="pprogt"></span></div>
+
+<div class="st" id="an" hidden>
+  <div class="st-main" id="cinema">
+    <div class="st-vid">
+      <div class="pl-frame" id="frame">
+        <video id="pvideo" playsinline controls hidden></video>
+        <div class="pl-set" id="pset"></div>
+        <div class="hud" id="hud" aria-hidden="true"><span class="hud-k">Temperature</span><span class="hud-v num" id="hT">–</span><span class="hud-tag" id="hTag">–</span><span class="hud-sp" id="hSp"></span></div>
+        <button type="button" class="fs-btn" id="fs" title="Full screen (F)">Full screen</button>
+        <div class="cap" id="cap" hidden><span class="cap-n" id="capN"></span><span class="cap-t" id="capT"></span></div>
+      </div>
+    </div>
+    <div class="st-tl">
+      <div class="st-tlh">
+        <span class="st-ctl" id="psim"><button type="button" class="copy" id="pplay">Play</button>
+          <select id="pspeed" aria-label="Speed"><option value="1">×1</option><option value="2">×2</option><option value="4">×4</option></select></span>
+        <span class="num st-clock" id="pclock">0:00</span>
+        <b class="st-lab">Temperature over time</b><span class="small" id="chartNote"></span>
+        <label class="small an-chk" title="Show only what has been said up to the playhead"><input type="checkbox" id="f-live" checked> Live</label>
+        <span class="an-legend small" id="chartLeg"></span>
+      </div>
+      <div id="chartT" class="an-chart"></div>
+    </div>
+  </div>
+  <aside class="st-side" aria-label="Reading now">
+    <div class="sd-temp">
+      <span class="sd-k">Temperature now</span>
+      <div class="sd-row"><span class="sd-v num" id="sT">–</span><span class="chip v-no" id="sTag">–</span></div>
+      <div class="gt sd-g"><b id="sG"></b><i class="thr" id="sGt"></i></div>
+      <p class="small">Last 30 s, all speakers · rank against parliamentary speeches</p>
+    </div>
+    <div class="sd-stats">
+      <div class="an-stat"><span class="k" id="kA">Intensity</span><span class="v num" id="sA">–</span></div>
+      <div class="an-stat"><span class="k" id="kV">Tone</span><span class="v num" id="sV">–</span></div>
+      <div class="an-stat"><span class="k">Reliability</span><span class="v num" id="sR">–</span></div>
+    </div>
+    <div class="sd-mom">
+      <b class="st-lab">Flagged moments</b>
+      <div id="moments"></div>
+    </div>
+  </aside>
+</div>
+
+<!-- Kept off screen on purpose (Guillaume, 28/11): the page shows only the synthesis. The analysis code still fills them. -->
+<div class="offscreen" hidden aria-hidden="true">
+  <div id="spkNow"></div><p id="nowMeta"></p><p id="nowText"></p><div id="chartAV"></div><div id="hot"></div><div id="words"></div><div id="passages"></div>
+  <section id="ped" hidden>
+    <input type="text" id="f-names" value="Moderator, Speaker A, Speaker B">
+    <div id="pedkeys"></div><div id="pedrows"></div>
+  </section>
+  <div id="settings">
+    <input type="number" id="c-hot"><input type="number" id="c-hotFor"><input type="number" id="c-rel"><input type="number" id="c-window">
+    <button type="button" id="c-reset"></button>
+  </div>
+</div>
+
+
+<script src="engine.js?v=caaa37e5"></script>
+<script src="debate.js?v=e3e2447e"></script>
+<script src="asr.js?v=b96159f7"></script>
+<script src="analysis.js?v=c290efeb"></script>
+<footer class="site"><span>Hi!ckathon 2026 · Task 2 · Debate Heat: a reading aid for debates, not a judge of the speakers.</span>
+<span>Everything runs on your computer; no video, sound or text is uploaded. Pre-trained models are used under the organisers' exemption for the innovation task, never for the contest leaderboard.</span></footer>
+</main>
+</body>
+</html>

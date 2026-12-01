@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Method and biases · Debate Heat</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=136b2163">
+<script src="common.js?v=6722142a"></script>
+</head>
+<body>
+<header id="top"></header>
+<main class="wrap">
+<div class="ph">
+  <h1>Method and biases</h1>
+  <p class="lede">How a recorded debate becomes a temperature curve, how reliability is computed, where the default values come from, and what the platform cannot do.</p>
+</div>
+<section class="block prose">
+  <h2>Two ways to run the analysis</h2>
+  <p>In both cases the video is transcribed in the browser by a small Whisper model, and the analysis reads the <b>text only</b>: no voice or face analysis.</p>
+  <p><b>With pre-trained text models, on your computer.</b> When the platform is started with its local helper (<code>python tools/serve_local.py</code>) and the model packages, open-source pre-trained models score the tone and the emotion of the transcript on that computer. The team's lexicon is drawn on the same chart as a dotted reference line.</p>
+  <p><b>With the team lexicon alone.</b> On the published site, with no helper, the team's lexicon scores the words in the browser.</p>
+  <p>In both cases nothing leaves the computer: the video, its sound and its transcript are never uploaded.</p>
+  <p><b>Exemptions.</b> The contest rules forbid pre-trained models and personal GPUs. The organisers told the team that both are allowed for the innovation task, on the condition that no pre-trained model is used for the leaderboard (answers given to the team on 28 November 2026). The leaderboard model is separate and uses none of what is described here.</p>
+</section>
+<section class="block">
+  <h2>The pre-trained models</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Role</th><th>Model</th><th>Licence</th><th>What it gives</th></tr></thead>
+    <tbody>
+      <tr><td>Speech-to-text</td><td>Whisper base (OpenAI), in the browser with transformers.js</td><td>MIT</td><td>the transcript, by passages of 4 to 8 seconds; word times are spread over each passage by word length</td></tr>
+      <tr><td>Tone</td><td>XLM-RoBERTa sentiment (<code>cardiffnlp/twitter-xlm-roberta-base-sentiment</code>), multilingual</td><td>see the model card</td><td>tone = P(positive) + 0.5 P(neutral)</td></tr>
+      <tr><td>Emotion, English</td><td>DistilRoBERTa, 7 emotions (<code>j-hartmann/emotion-english-distilroberta-base</code>)</td><td>see the model card</td><td>probabilities of anger, disgust, fear, joy, neutral, sadness and surprise</td></tr>
+      <tr><td>Emotion, other languages</td><td>XLM-RoBERTa, 4 emotions (<code>MilaNLProc/xlm-emo-t</code>), multilingual</td><td>see the model card</td><td>probabilities of anger, fear, joy and sadness</td></tr>
+    </tbody></table></div>
+  <p class="small" style="max-width:80ch">Intensity is a proxy: no ready multilingual model predicts valence and arousal of a text directly. Each emotion is given the arousal it has in the circumplex model (anger 0.83, fear 0.84, surprise 0.80, disgust 0.78, joy 0.70, neutral 0.40, sadness 0.29), weighted by its probability; a neutral tone pulls the result towards 0.40. The multilingual pair follows the prototype built by the team for its market study.</p>
+</section>
+<section class="block prose">
+  <h2>From the models to a reading</h2>
+  <p>The transcript is cut into passages of one speaker, of about 10 seconds. Each passage gets a tone (0–100) and an intensity brought to 0–100 (0.35 and below gives 0, 0.80 and above gives 100 on the arousal scale). A reading is the average over the last 30 seconds, and the temperature uses the same formula as below. Reliability is 100 with 40 words or more in the window and falls with fewer words. <b>These anchors and bounds are choices of the team, not values fitted on data</b>: no annotated debate was available to calibrate them. The team's lexicon, which is calibrated against parliamentary speech, is shown as a dotted reference line so that the two readings can be compared.</p>
+  <p>Speech-to-text does not know who speaks: speakers are assigned by hand, with keys 1 to 9 while the video plays.</p>
+</section>
+<section class="block prose" id="suggested">
+  <h2>The suggested debates: a finer analysis, computed once</h2>
+  <p>The three debates suggested on the home page were analysed beforehand on the team's Mac, once, with heavier models than the live analysis. Only the resulting scores are published; no model weights.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Step</th><th>Model</th><th>What it gives</th></tr></thead>
+    <tbody>
+      <tr><td>Speech-to-text</td><td>Whisper large-v3-turbo (<code>faster-whisper</code>)</td><td>the transcript with word times</td></tr>
+      <tr><td>Who speaks</td><td><code>pyannote/speaker-diarization-community-1</code>, then checked by hand (a few corrections per debate)</td><td>the speaker of every word</td></tr>
+      <tr><td>Voice</td><td><code>audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim</code> (CC BY-NC-SA 4.0)</td><td>arousal of the voice itself on each passage, about 0.2 to 0.8; 0.30 gives 0 and 0.75 gives 100</td></tr>
+      <tr><td>Text, in context</td><td><code>mlx-community/Qwen2.5-7B-Instruct-4bit</code> (Qwen2.5 7B Instruct, 4-bit, MLX), temperature 0</td><td>heat (0–100) and tone (0–100) of each passage, read with the three passages before it</td></tr>
+    </tbody></table></div>
+  <p><b>Fusion.</b> Intensity = 0.6 × heat (text) + 0.4 × arousal (voice); tone = tone (text). The temperature then follows the formula below, per speaker and over the last 30 seconds. The text weighs more because the voice model also reacts to raised volume in a noisy studio; the voice keeps the delivery in the reading, so that a cold sentence said calmly does not read as an outburst. The weights are choices of the team, not values fitted on data.</p>
+  <p><b>Why a language model.</b> The text models of the live analysis rate words one passage at a time, so a grave subject (violence, illness) said calmly reads as heated. The grid given to the model states that such a passage stays low, and the model sees the previous turns, so it can tell an interruption or an accusation from an exposition.</p>
+  <p><b>The fixed grid</b>, sent as is for every passage (temperature 0, so the same input always gives the same scores):</p>
+  <pre class="small" style="white-space:pre-wrap;max-width:90ch">heat = how heated and confrontational the exchange is in this passage (not how serious the subject is):
+  0   calm exposition, procedure, thanks
+  25  firm disagreement, stated politely
+  50  pointed criticism of the opponent, sarcasm
+  75  direct accusation (lying, incompetence), interrupting, talking over, "let me finish"
+  100 shouting, insults, personal attacks
+  A grave or sad subject (violence, death, illness, crisis) described calmly and factually stays low.
+tone = attitude towards the people addressed:
+  0 hostile, contemptuous · 25 critical, negative · 50 neutral · 75 constructive, positive · 100 warm, praising</pre>
+  <p class="small">Scripts: <code>tools/precompute_debate.py</code> (transcript, speakers) and <code>tools/finescore_debate.py</code> (voice, text, fusion; the full prompt is in the script and in each debate's JSON file, field <code>scoring</code>).</p>
+</section>
+<section class="block prose">
+  <h2>The team's lexicon: from text to a rank</h2>
+  <p>The team's model is a lexicon learned on the 1.2 million speeches of the contest, exported to an open JSON file (format <code>lexicon-v1</code>): for each word, a confidence, a valence and an intensity, plus negation, intensifier and attenuator rules over a three-word window. The browser applies this file with the same computation as the Python version: the largest gap is 3·10<sup>−16</sup> on 3,000 control speeches. The site reads any model exported in this format, so the team's final model replaces the provisional one without touching the site.</p>
+  <p>A raw score says little, and an average over 20 words is far more extreme than one over 2,000. Each reading is therefore placed as a <b>rank</b> among 25,000 speeches per parliament, in the same language and the same length band (six bands, from 10 words or fewer to more than 250). A rank of 92 means: more intense than 92 % of comparable parliamentary speeches.</p>
+  <ul>
+    <li><b>Debate reading</b>: everything said in the last 30 seconds, recomputed every 2 seconds.</li>
+    <li><b>Speaker reading</b>: that speaker's most recent words, going back to about 40 words within the window.</li>
+    <li><b>Passage</b>: consecutive passages of one speaker, up to 120 words.</li>
+  </ul>
+</section>
+<section class="block">
+  <h2>One temperature</h2>
+  <div class="prose">
+    <p>Intensity (arousal) and tone (valence) are two different axes: a calm but hostile remark and an enthusiastic one would look alike on a single scale built carelessly. The platform shows one main indicator, built so that intensity sets the level and tone only adjusts it:</p>
+    <p style="font: 600 1.05rem var(--mono); padding: 10px 14px; background: var(--tint); border-radius: 8px">Temperature = intensity + 0.3 × (50 − tone), kept between 0 and 100</p>
+    <p>Intensity and tone are both ranks from 0 to 100 (tone: low means negative). A negative tone adds up to 15 points, a positive one removes up to 15.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Example</th><th>Intensity</th><th>Tone</th><th>Temperature</th></tr></thead>
+    <tbody>
+      <tr><td>Intense and negative</td><td class="num">85</td><td class="num">10</td><td class="num">97</td></tr>
+      <tr><td>Intense and positive</td><td class="num">85</td><td class="num">80</td><td class="num">76</td></tr>
+      <tr><td>Calm and negative</td><td class="num">20</td><td class="num">5</td><td class="num">34</td></tr>
+    </tbody></table></div>
+  <p class="small" style="max-width:80ch">The 0.3 coefficient is a design choice of the team, not a value fitted on data. Both axes remain visible on the analysis page (“Intensity and tone, separately”).</p>
+</section>
+<section class="block">
+  <h2>Reliability of a reading</h2>
+  <p class="small" style="max-width:80ch">Three checks, each brought between 0 and 1. Reliability, out of 100, is the weakest of the three: a reading is no safer than its weakest link.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Check</th><th>What it verifies</th><th>Full mark</th><th>Zero</th></tr></thead>
+    <tbody>
+      <tr><td>Length</td><td>enough words for a stable average</td><td>60 words or more</td><td>no word</td></tr>
+      <tr><td>Coverage</td><td>the model knows enough of the words, compared with speeches of the same length</td><td>coverage rank ≥ 20</td><td>rank 0</td></tr>
+      <tr><td>Stability</td><td>the reading does not hinge on a few words: 20 % of words removed at random, 20 draws</td><td>the rank moves by 20 points at most</td><td>60 points or more</td></tr>
+    </tbody></table></div>
+</section>
+<section class="block">
+  <h2>Flagged moments and default values</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Moment</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td><b>The debate heats up</b></td><td>temperature ≥ 80 for 20 s, reliability ≥ 60</td></tr>
+      <tr><td><b>Sustained heat</b> (one speaker)</td><td>that speaker's temperature ≥ 80 for 20 s, reliability ≥ 60, while they are speaking</td></tr>
+      <tr><td>Rapid exchanges</td><td>at least 4 changes of speaker in 30 s (the moderator does not count); a turn-taking signal, independent of the lexicon</td></tr>
+      <tr><td>High reading, not reliable enough</td><td>temperature ≥ 80 for 20 s but reliability below 60: shown for transparency, never flagged</td></tr>
+    </tbody></table></div>
+  <p class="small" style="max-width:80ch">80 is one parliamentary speech in five: a clearly unusual register. 20 seconds is about fifty words, a whole reply: one exclamation is not enough. These values were set before building the demo. Threshold, duration, reliability and window can be changed under “Settings” on the analysis page.</p>
+</section>
+<section class="block prose">
+  <h2>What it is for</h2>
+  <p>On a recorded debate, the platform is a reading aid: where the exchange heated up, which words drove it, and how sure the reading is. The aim is to give the same readings to the moderator of a live debate, on a screen only they see. The tool would suggest; the moderator would decide. Live use would need a live subtitle feed, which the platform does not include.</p>
+</section>
+<section class="block prose">
+  <h2>Ethical safeguards</h2>
+  <ul>
+    <li>Intensity measures the emotional register of words. It is not violence, toxicity, nor the truth of what is said, and it says nothing about the quality of arguments or the worth of a speaker.</li>
+    <li>No ranking of speakers, no public score. Readings describe words over a time window; flagged moments always show the words involved and the reliability, so a reader can dismiss them.</li>
+    <li>Nothing is uploaded or kept: the video, its sound and its transcript stay in the browser.</li>
+    <li>Text only: no voice analysis and no face analysis. The sound is used for speech-to-text alone, in the browser.</li>
+  </ul>
+</section>
+<section class="block">
+  <h2>Known biases and limits</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Bias</th><th>What we see</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td>Lexical intensity ≠ violence</td><td>a quotation, irony or a strong word said calmly raise the rank</td><td>words shown; the reader judges</td></tr>
+      <tr><td>False positives on short replies</td><td>in the demo, a calm 35-word answer reads at rank 82</td><td>reliability threshold: the reading is unstable (reliability 0) and is not flagged</td></tr>
+      <tr><td>Function words in the provisional lexicon</td><td>“faut”, “l'”, “crois” weigh on intensity</td><td>stability check; to fix in the final model</td></tr>
+      <tr><td>Speech-to-text errors</td><td>a misheard word can shift a reading</td><td>reliability threshold and duration rule limit the effect; transcript editable by hand</td></tr>
+      <tr><td>From Parliament to television</td><td>the reference is transcribed parliamentary speech, not spontaneous studio talk</td><td>ranks presented as relative to Parliament</td></tr>
+      <tr><td>Role in the debate</td><td>whoever attacks uses more charged words than whoever answers</td><td>no ranking; descriptive readings</td></tr>
+      <tr><td>Language</td><td>the lexicon is calibrated separately in French and English</td><td>each debate is read in its own language; no comparison across languages</td></tr>
+      <tr><td>Text models trained on social media</td><td>short informal messages, not political speech</td><td>presented as a proxy; lexicon reference line</td></tr>
+      <tr><td>Text only</td><td>a calm sentence shouted, or a harsh one said quietly, reads the same</td><td>stated here; voice analysis left out on purpose (speed, and the AI Act rules on emotion inference from voice)</td></tr>
+      <tr><td>Uncalibrated combination</td><td>the arousal given to each emotion and the 0.35–0.80 bounds are choices</td><td>stated here; constants in one place in the code (<code>FUSION</code>)</td></tr>
+      <tr><td>Temperature formula</td><td>the 0.3 weight of tone is a choice, not fitted</td><td>both axes shown separately</td></tr>
+      <tr><td>No human validation</td><td>we measure a lexical register, not a felt emotion</td><td>blind annotation of debate excerpts planned</td></tr>
+    </tbody></table></div>
+</section>
+<script>loadData().then(() => chrome("method.html"));</script>
+<footer class="site"><span>Hi!ckathon 2026 · Task 2 · Debate Heat: a reading aid for debates, not a judge of the speakers.</span>
+<span>Everything runs on your computer; no video, sound or text is uploaded. Pre-trained models are used under the organisers' exemption for the innovation task, never for the contest leaderboard.</span></footer>
+</main>
+</body>
+</html>

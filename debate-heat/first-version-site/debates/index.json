@@ -1,0 +1,29 @@
+[
+ {
+  "id": "lepen-macron-sfr",
+  "title": "Macron vs Le Pen: the SFR sale",
+  "subtitle": "Presidential debate, France, May 2017 (in French)",
+  "minutes": 3,
+  "lang": "fr",
+  "video": "debates/lepen-macron-sfr.mp4",
+  "analysis": "debates/lepen-macron-sfr.json"
+ },
+ {
+  "id": "cuomo-mamdani",
+  "title": "Cuomo vs Mamdani: Trump and the billionaires",
+  "subtitle": "New York City mayoral primary debate, June 2025 (in English)",
+  "minutes": 2,
+  "lang": "en",
+  "video": "debates/cuomo-mamdani.mp4",
+  "analysis": "debates/cuomo-mamdani.json"
+ },
+ {
+  "id": "sunak-blackford",
+  "title": "Sunak vs Blackford: benefits and inflation",
+  "subtitle": "Prime Minister's Questions, UK House of Commons, Nov 2022 (in English)",
+  "minutes": 3,
+  "lang": "en",
+  "video": "debates/sunak-blackford.mp4",
+  "analysis": "debates/sunak-blackford.json"
+ }
+]
